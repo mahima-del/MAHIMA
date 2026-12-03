@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahima Rahman — Field Notes & Quiet Journeys</title>
+  <meta name="description" content="Personal editorial webpage of Mahima Rahman — Class XI student at Rajshahi Cantonment Public School and College, lover of traveling and calm environments." />
+  
+  <!-- Google Fonts: Fraunces (Display Serif) & DM Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F6F3EC',
+            linenDark: '#EDE8DC',
+            pine: '#1E352F',
+            pineLight: '#2A473F',
+            terracotta: '#C86D51',
+            moss: '#6E8B74',
+            charcoal: '#242725',
+            charcoalMuted: '#575C58',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 14px 35px -10px rgba(30, 53, 47, 0.08), 0 4px 12px -2px rgba(30, 53, 47, 0.04)',
+            'card': '0 8px 24px -6px rgba(30, 53, 47, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tactile Paper Grain Overlay */
+    body {
+      background-color: #F6F3EC;
+      color: #242725;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle Editorial Border & Grid Accents */
+    .editorial-border {
+      border: 1px solid rgba(30, 53, 47, 0.14);
+    }
+
+    .editorial-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(30,53,47,0.05) 0%, rgba(30,53,47,0.22) 50%, rgba(30,53,47,0.05) 100%);
+    }
+
+    /* Interactive Sound Wave Animation */
+    .wave-bar {
+      width: 3px;
+      height: 10px;
+      background-color: #C86D51;
+      border-radius: 999px;
+      transition: height 0.2s ease;
+    }
+    .is-playing .wave-bar:nth-child(1) { animation: soundWave 0.9s ease-in-out infinite alternate; }
+    .is-playing .wave-bar:nth-child(2) { animation: soundWave 0.6s ease-in-out infinite alternate 0.2s; }
+    .is-playing .wave-bar:nth-child(3) { animation: soundWave 0.8s ease-in-out infinite alternate 0.4s; }
+    .is-playing .wave-bar:nth-child(4) { animation: soundWave 0.5s ease-in-out infinite alternate 0.1s; }
+
+    @keyframes soundWave {
+      0% { height: 5px; }
+      100% { height: 18px; }
+    }
+
+    /* Wax Seal Styling */
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #D97E62, #B85A3E 75%, #96442C 100%);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), inset 0 -3px 6px rgba(0,0,0,0.25), 0 4px 10px rgba(184, 90, 62, 0.3);
+    }
+
+    /* Smooth Card Hover Lift */
+    .hover-lift {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(30, 53, 47, 0.11);
+    }
+  </style>
+</head>
+<body class="selection:bg-terracotta/20 selection:text-pine">
+
+  <!-- Minimal Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-linen/85 border-b border-pine/10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-pine text-linen font-serif italic text-sm flex items-center justify-center tracking-wider group-hover:bg-terracotta transition-colors duration-300">
+          MR
+        </span>
+        <span class="font-serif font-medium text-pine tracking-tight text-base sm:text-lg">
+          Mahima Rahman
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-charcoalMuted">
+        <a href="#promo" class="hover:text-pine transition-colors">Intro &amp; Promo</a>
+        <a href="#interests" class="hover:text-pine transition-colors">Compass &amp; Calm</a>
+        <a href="#postcards" class="hover:text-pine transition-colors">Field Notes</a>
+      </nav>
+
+      <div class="flex items-center gap-2 text-xs text-charcoalMuted font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss"></span>
+        <span>Class XI • RAJCPSC</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-24 space-y-24">
+
+    <!-- 1. ASYMMETRIC SPLIT HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-2">
+      <!-- Left: Editorial Typography -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine/5 border border-pine/15 text-xs font-medium text-pine tracking-wide uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+          <span>Field Notes • Vol. XI</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-normal text-pine leading-[1.12] tracking-tight">
+          Chasing quiet horizons &amp; <span class="italic text-terracotta font-light">unhurried</span> moments.
+        </h1>
+
+        <p class="text-base sm:text-lg text-charcoalMuted leading-relaxed max-w-xl">
+          Hello, I’m <strong class="font-semibold text-pine">Mahima Rahman</strong> — a <span class="text-pine font-medium">Class XI</span> student at <span class="text-pine font-medium">Rajshahi Cantonment Public School and College</span>. Between classes and notebooks, I collect peaceful spaces, rainy afternoon thoughts, and stories from every road I travel.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+          <a href="#promo" class="px-5 py-2.5 rounded-full bg-pine text-linen text-sm font-medium hover:bg-pineLight transition-colors shadow-sm">
+            Read My Promo
+          </a>
+          <a href="#interests" class="px-5 py-2.5 rounded-full border border-pine/20 text-pine text-sm font-medium hover:bg-pine/5 transition-colors">
+            Explore Interests
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Archival Field Pass Card -->
+      <div class="lg:col-span-5">
+        <div class="relative bg-[#FCFBF7] rounded-2xl p-6 sm:p-7 editorial-border shadow-editorial">
+          <!-- Decorative Corner Registration Marks -->
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-charcoalMuted/80 pb-4 border-b border-pine/10">
+            <span>Archival Pass</span>
+            <span>No. 11-RAJCPSC</span>
+          </div>
+
+          <!-- Botanical Monogram Frame -->
+          <div class="my-5 relative aspect-[4/3] rounded-xl overflow-hidden bg-linenDark/70 border border-pine/10 flex flex-col items-center justify-center group">
+            <!-- Botanical SVG Illustration -->
+            <div class="relative flex flex-col items-center justify-center text-center p-6">
+              <svg class="w-28 h-28 text-pine/80 mb-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.5"/>
+                <circle cx="60" cy="60" r="44" stroke="#6E8B74" stroke-width="1"/>
+                <!-- Delicate Botanical Leaf Sprig -->
+                <path d="M60 94C60 72 60 46 60 28" stroke="#6E8B74" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M60 76C48 73 41 64 42 54C51 55 58 63 60 76Z" fill="#6E8B74" fill-opacity="0.18" stroke="#6E8B74" stroke-width="1.1"/>
+                <path d="M60 64C72 61 79 52 78 42C69 43 62 51 60 64Z" fill="#C86D51" fill-opacity="0.18" stroke="#C86D51" stroke-width="1.1"/>
+                <path d="M60 48C50 45 45 38 46 30C53 31 59 38 60 48Z" fill="#6E8B74" fill-opacity="0.18" stroke="#6E8B74" stroke-width="1.1"/>
+                <circle cx="60" cy="24" r="2.5" fill="#C86D51"/>
+              </svg>
+              <span class="font-serif italic text-xl text-pine tracking-wide">Mahima Rahman</span>
+              <span class="text-xs text-charcoalMuted mt-0.5">Rajshahi, Bangladesh</span>
+            </div>
+          </div>
+
+          <!-- Archival Pass Metadata Grid -->
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-pine/10">
+              <span class="text-charcoalMuted">Institution</span>
+              <span class="font-medium text-pine text-right">Rajshahi Cantonment Public School &amp; College</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-pine/10">
+              <span class="text-charcoalMuted">Academic Year</span>
+              <span class="font-medium text-pine">Class XI</span>
+            </div>
+            <div class="flex justify-between py-1.5">
+              <span class="text-charcoalMuted">Core Passions</span>
+              <span class="font-medium text-terracotta">Traveling • Calm Environments</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="editorial-divider"></div>
+
+    <!-- 2. PERSONAL PROMO FEATURE SECTION (3-TONE SWITCHER + COPY) -->
+    <section id="promo" class="scroll-mt-24">
+      <div class="bg-pine text-linen rounded-3xl p-7 sm:p-11 lg:p-14 shadow-editorial relative overflow-hidden">
+        <!-- Subtle Background Botanical Watermark -->
+        <svg class="absolute -right-12 -bottom-12 w-72 h-72 text-linen/[0.04] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <path d="M100 10C120 55 165 80 190 100C165 120 120 145 100 190C80 145 35 120 10 100C35 80 80 55 100 10Z"/>
+        </svg>
+
+        <div class="relative z-10 max-w-3xl space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Personal Promo</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-normal text-linen">In My Own Words</h2>
+            </div>
+
+            <!-- Tone Switcher Pills -->
+            <div class="inline-flex p-1 rounded-full bg-linen/10 border border-linen/15 text-xs">
+              <button type="button" data-tone="editorial" class="tone-btn px-3.5 py-1.5 rounded-full bg-linen text-pine font-medium transition-all">
+                Editorial Intro
+              </button>
+              <button type="button" data-tone="academic" class="tone-btn px-3.5 py-1.5 rounded-full text-linen/80 hover:text-linen font-medium transition-all">
+                Student &amp; Academic
+              </button>
+              <button type="button" data-tone="social" class="tone-btn px-3.5 py-1.5 rounded-full text-linen/80 hover:text-linen font-medium transition-all">
+                Social Bio
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Quote Display -->
+          <blockquote class="pt-2">
+            <p id="promo-text" class="font-serif italic text-xl sm:text-2xl lg:text-[1.65rem] leading-relaxed text-linen/95 font-light transition-opacity duration-300">
+              “I believe the best stories aren’t rushed—they are gathered along quiet riverbanks, window-seat train rides, and calm corners where the mind can breathe. Hi, I’m Mahima Rahman, a Class XI student at Rajshahi Cantonment Public School and College, navigating life with curiosity, stillness, and a passport full of daydreams.”
+            </p>
+          </blockquote>
+
+          <!-- Footer Bar inside Promo Card -->
+          <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-linen/15">
+            <div class="text-xs text-linen/70">
+              <span id="promo-label">Best for: Portfolio Hero &amp; Personal About Page</span>
+            </div>
+
+            <button id="copy-promo-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta text-linen text-xs font-medium hover:bg-terracotta/90 transition-colors cursor-pointer">
+              <svg id="copy-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-btn-text">Copy Promo Text</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE BENTO GRID: JOURNEY COMPASS & ATMOSPHERE MIXER -->
+    <section id="interests" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Curated Spaces</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-pine font-normal mt-1">Where I Feel Most Alive</h2>
+        </div>
+        <p class="text-sm text-charcoalMuted max-w-md">
+          A balance between discovering new landscapes and retreating into quiet, restorative environments.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Bento Card A: Journey Compass (7 cols) -->
+        <div class="lg:col-span-7 bg-[#FCFBF7] rounded-3xl p-6 sm:p-8 editorial-border shadow-card flex flex-col justify-between space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block text-[11px] uppercase tracking-widest text-moss font-semibold mb-1">01 • Traveling</span>
+              <h3 class="font-serif text-2xl text-pine">The Journey Compass</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-moss/10 text-pine text-xs font-medium">Slow Exploration</span>
+          </div>
+
+          <!-- Destination Selector Tabs -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-dest="padma" class="dest-btn text-left p-3 rounded-xl border border-pine bg-pine text-linen transition-all">
+              <div class="text-[11px] opacity-75">Local Serenity</div>
+              <div class="font-serif text-sm sm:text-base mt-0.5">Padma Riverside</div>
+            </button>
+            <button type="button" data-dest="hills" class="dest-btn text-left p-3 rounded-xl border border-pine/15 bg-linen/60 text-pine hover:border-pine/40 transition-all">
+              <div class="text-[11px] text-charcoalMuted">Dream Route</div>
+              <div class="font-serif text-sm sm:text-base mt-0.5">Misty Hill Trails</div>
+            </button>
+            <button type="button" data-dest="rails" class="dest-btn text-left p-3 rounded-xl border border-pine/15 bg-linen/60 text-pine hover:border-pine/40 transition-all">
+              <div class="text-[11px] text-charcoalMuted">Favorite Mode</div>
+              <div class="font-serif text-sm sm:text-base mt-0.5">Window-Seat Rail</div>
+            </button>
+          </div>
+
+          <!-- Destination Journal Card -->
+          <div id="dest-content" class="p-5 rounded-2xl bg-linen/80 border border-pine/10 space-y-3">
+            <div class="flex items-center justify-between text-xs text-charcoalMuted">
+              <span id="dest-coords" class="font-mono">24.3636° N, 88.6241° E • Rajshahi</span>
+              <span id="dest-mood" class="text-terracotta font-medium">Golden Hour Breeze</span>
+            </div>
+            <p id="dest-desc" class="text-sm sm:text-base text-charcoal leading-relaxed">
+              Watching the wide Padma River turn copper at dusk—where the horizon stretches endlessly, fishing boats drift slowly, and the evening air washes away the noise of a busy school week.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento Card B: Calm Environment & Ambient Soundscape Mixer (5 cols) -->
+        <div class="lg:col-span-5 bg-[#FCFBF7] rounded-3xl p-6 sm:p-8 editorial-border shadow-card flex flex-col justify-between space-y-6">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] uppercase tracking-widest text-terracotta font-semibold mb-1">02 • Calm Environment</span>
+              <h3 class="font-serif text-2xl text-pine">Stillness Corner</h3>
+            </div>
+            <!-- Live Sound Visualizer -->
+            <div id="sound-wave" class="flex items-end gap-1 h-5 px-2 py-1 rounded-full bg-linenDark/80" aria-hidden="true">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </div>
+          </div>
+
+          <p class="text-sm text-charcoalMuted leading-relaxed">
+            Calm environments fuel my focus and creativity. Tap a soundscape below to play a gentle, synthesized atmosphere while you browse.
+          </p>
+
+          <!-- Interactive Soundscape Buttons -->
+          <div class="space-y-2.5">
+            <button type="button" data-sound="rain" class="sound-btn w-full flex items-center justify-between p-3.5 rounded-xl border border-pine/15 bg-linen/50 hover:bg-linen transition-all text-left">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-pine/10 text-pine flex items-center justify-center text-sm">🌧️</span>
+                <div>
+                  <div class="text-sm font-medium text-pine">Morning Rain on Leaves</div>
+                  <div class="text-xs text-charcoalMuted">Soft filtered rainfall &amp; stillness</div>
+                </div>
+              </div>
+              <span class="sound-status text-xs font-medium text-terracotta">Play</span>
+            </button>
+
+            <button type="button" data-sound="library" class="sound-btn w-full flex items-center justify-between p-3.5 rounded-xl border border-pine/15 bg-linen/50 hover:bg-linen transition-all text-left">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-pine/10 text-pine flex items-center justify-center text-sm">📖</span>
+                <div>
+                  <div class="text-sm font-medium text-pine">Quiet Study Sanctuary</div>
+                  <div class="text-xs text-charcoalMuted">Warm low harmonic hum</div>
+                </div>
+              </div>
+              <span class="sound-status text-xs font-medium text-terracotta">Play</span>
+            </button>
+
+            <button type="button" data-sound="breeze" class="sound-btn w-full flex items-center justify-between p-3.5 rounded-xl border border-pine/15 bg-linen/50 hover:bg-linen transition-all text-left">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-pine/10 text-pine flex items-center justify-center text-sm">🍃</span>
+                <div>
+                  <div class="text-sm font-medium text-pine">Evening River Breeze</div>
+                  <div class="text-xs text-charcoalMuted">Gentle wind &amp; distant chimes</div>
+                </div>
+              </div>
+              <span class="sound-status text-xs font-medium text-terracotta">Play</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. POSTCARDS & FIELD NOTES (3-CARD EDITORIAL ROW) -->
+    <section id="postcards" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-moss font-semibold">Collected Fragments</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-pine font-normal mt-1">Postcards &amp; Quiet Reflections</h2>
+        </div>
+        <span class="text-xs text-charcoalMuted">Rajshahi • Class XI Journal</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Postcard 1 -->
+        <article class="bg-[#FCFBF7] rounded-2xl p-6 editorial-border shadow-card hover-lift flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-charcoalMuted">Postcard 01</span>
+              <div class="w-8 h-8 rounded-full wax-seal flex items-center justify-center text-linen font-serif italic text-xs" title="Mahima's Seal">
+                M
+              </div>
+            </div>
+            <h3 class="font-serif text-xl text-pine leading-snug">
+              The Art of the Unhurried Morning
+            </h3>
+            <p class="text-sm text-charcoalMuted leading-relaxed">
+              Before the first bell rings at Rajshahi Cantonment Public School and College, those ten quiet minutes with morning sunlight and a clear desk set the rhythm for the entire day.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-pine/10 flex items-center justify-between text-xs text-pine/80">
+            <span>RAJCPSC Chapter</span>
+            <span>07:15 AM</span>
+          </div>
+        </article>
+
+        <!-- Postcard 2 -->
+        <article class="bg-[#FCFBF7] rounded-2xl p-6 editorial-border shadow-card hover-lift flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-charcoalMuted">Postcard 02</span>
+              <div class="w-8 h-8 rounded-full wax-seal flex items-center justify-center text-linen font-serif italic text-xs" title="Mahima's Seal">
+                M
+              </div>
+            </div>
+            <h3 class="font-serif text-xl text-pine leading-snug">
+              Why Every Journey Needs a Window Seat
+            </h3>
+            <p class="text-sm text-charcoalMuted leading-relaxed">
+              Traveling isn’t only about distant maps. Sometimes it is simply watching green paddy fields blur past a train window while your thoughts finally untangle themselves.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-pine/10 flex items-center justify-between text-xs text-pine/80">
+            <span>Travel Philosophy</span>
+            <span>North Bengal</span>
+          </div>
+        </article>
+
+        <!-- Postcard 3 -->
+        <article class="bg-[#FCFBF7] rounded-2xl p-6 editorial-border shadow-card hover-lift flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-charcoalMuted">Postcard 03</span>
+              <div class="w-8 h-8 rounded-full wax-seal flex items-center justify-center text-linen font-serif italic text-xs" title="Mahima's Seal">
+                M
+              </div>
+            </div>
+            <h3 class="font-serif text-xl text-pine leading-snug">
+              Designing a Calm Inner Space
+            </h3>
+            <p class="text-sm text-charcoalMuted leading-relaxed">
+              In a loud, fast-scrolling world, choosing calm environments—a tidy corner, soft rain, or a thoughtful book—is my favorite way to stay grounded and inspired.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-pine/10 flex items-center justify-between text-xs text-pine/80">
+            <span>Stillness Notes</span>
+            <span>Everyday Ritual</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Editorial Colophon Footer -->
+  <footer class="border-t border-pine/15 bg-linenDark/40">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoalMuted">
+      <div class="flex items-center gap-3">
+        <span class="font-serif italic text-base text-pine">Mahima Rahman</span>
+        <span>•</span>
+        <span>Class XI, Rajshahi Cantonment Public School and College</span>
+      </div>
+      <div>
+        <span>Crafted with stillness, curiosity &amp; wanderlust.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Personal Promo Switcher & One-Click Copy
+    const promoData = {
+      editorial: {
+        text: "“I believe the best stories aren’t rushed—they are gathered along quiet riverbanks, window-seat train rides, and calm corners where the mind can breathe. Hi, I’m Mahima Rahman, a Class XI student at Rajshahi Cantonment Public School and College, navigating life with curiosity, stillness, and a passport full of daydreams.”",
+        label: "Best for: Portfolio Hero & Personal About Page"
+      },
+      academic: {
+        text: "“Hello! I am Mahima Rahman, currently pursuing my Class XI studies at Rajshahi Cantonment Public School and College. Grounded by a love for calm, focused environments and inspired by the perspectives gained through traveling, I approach learning with patience, discipline, and an open mind.”",
+        label: "Best for: Student Profiles, Club Introductions & Academic Bios"
+      },
+      social: {
+        text: "“Mahima Rahman 🌿 | Class XI @ RAJCPSC • Finding clarity in calm corners & inspiration on open roads. Lover of slow travel, quiet mornings, and thoughtful stories.”",
+        label: "Best for: Instagram, Facebook, or Short Profile Headers"
+      }
+    };
+
+    const toneButtons = document.querySelectorAll('.tone-btn');
+    const promoTextEl = document.getElementById('promo-text');
+    const promoLabelEl = document.getElementById('promo-label');
+    const copyPromoBtn = document.getElementById('copy-promo-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+
+    toneButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tone = btn.dataset.tone;
+        
+        // Update button styles
+        toneButtons.forEach(b => {
+          b.classList.remove('bg-linen', 'text-pine');
+          b.classList.add('text-linen/80');
+        });
+        btn.classList.add('bg-linen', 'text-pine');
+        btn.classList.remove('text-linen/80');
+
+        // Animate text change
+        promoTextEl.style.opacity = '0';
+        setTimeout(() => {
+          promoTextEl.textContent = promoData[tone].text;
+          promoLabelEl.textContent = promoData[tone].label;
+          promoTextEl.style.opacity = '1';
+        }, 160);
+      });
+    });
+
+    copyPromoBtn.addEventListener('click', async () => {
+      const cleanText = promoTextEl.textContent.replace(/^[“"]|[”"]$/g, '').trim();
+      try {
+        await navigator.clipboard.writeText(cleanText);
+        copyBtnText.textContent = 'Copied to Clipboard!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy Promo Text';
+        }, 2200);
+      } catch (err) {
+        copyBtnText.textContent = 'Selected!';
+      }
+    });
+
+    // 2. Journey Compass Destination Switcher
+    const destinations = {
+      padma: {
+        coords: "24.3636° N, 88.6241° E • Rajshahi",
+        mood: "Golden Hour Breeze",
+        desc: "Watching the wide Padma River turn copper at dusk—where the horizon stretches endlessly, fishing boats drift slowly, and the evening air washes away the noise of a busy school week."
+      },
+      hills: {
+        coords: "22.3569° N, 91.7832° E • Hill Tracts",
+        mood: "Cloud-Level Stillness",
+        desc: "Waking up above a blanket of morning mist where pine and tea slopes meet silent skies—a reminder of how vast, peaceful, and refreshing the world feels beyond city walls."
+      },
+      rails: {
+        coords: "Intercity Window Seat • Northern Route",
+        mood: "Rhythmic Daydreaming",
+        desc: "There is a special kind of calm in the steady rhythm of train tracks, a warm cup of tea, and watching small stations, rivers, and emerald fields pass by like moving postcards."
+      }
+    };
+
+    const destButtons = document.querySelectorAll('.dest-btn');
+    const destCoords = document.getElementById('dest-coords');
+    const destMood = document.getElementById('dest-mood');
+    const destDesc = document.getElementById('dest-desc');
+
+    destButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.dest;
+
+        destButtons.forEach(b => {
+          b.classList.remove('bg-pine', 'text-linen', 'border-pine');
+          b.classList.add('bg-linen/60', 'text-pine', 'border-pine/15');
+          const sub = b.querySelector('div:first-child');
+          if (sub) {
+            sub.classList.remove('opacity-75');
+            sub.classList.add('text-charcoalMuted');
+          }
+        });
+
+        btn.classList.add('bg-pine', 'text-linen', 'border-pine');
+        btn.classList.remove('bg-linen/60', 'text-pine', 'border-pine/15');
+        const activeSub = btn.querySelector('div:first-child');
+        if (activeSub) {
+          activeSub.classList.add('opacity-75');
+          activeSub.classList.remove('text-charcoalMuted');
+        }
+
+        destCoords.textContent = destinations[key].coords;
+        destMood.textContent = destinations[key].mood;
+        destDesc.textContent = destinations[key].desc;
+      });
+    });
+
+    // 3. Gentle Web Audio API Ambient Soundscape Generator (No external MP3 required)
+    let audioCtx = null;
+    let activeSoundNode = null;
+    let currentPlayingType = null;
+    const soundWave = document.getElementById('sound-wave');
+    const soundButtons = document.querySelectorAll('.sound-btn');
+
+    function stopCurrentSound() {
+      if (activeSoundNode) {
+        try {
+          activeSoundNode.stop();
+          activeSoundNode.disconnect();
+        } catch (e) {}
+        activeSoundNode = null;
+      }
+      currentPlayingType = null;
+      soundWave.classList.remove('is-playing');
+      soundButtons.forEach(btn => {
+        btn.classList.remove('border-terracotta', 'bg-terracotta/5');
+        btn.querySelector('.sound-status').textContent = 'Play';
+      });
+    }
+
+    function playAmbientSound(type) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+
+      // Generate soft pink/brownian noise for natural rain/breeze
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        output[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = output[i];
+        output[i] *= 2.8;
+      }
+
+      const noiseSource = audioCtx.createBufferSource();
+      noiseSource.buffer = noiseBuffer;
+      noiseSource.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      const gainNode = audioCtx.createGain();
+
+      if (type === 'rain') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+        gainNode.gain.value = 0.14;
+      } else if (type === 'library') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 180;
+        gainNode.gain.value = 0.22;
+      } else {
+        filter.type = 'bandpass';
+        filter.frequency.value = 340;
+        filter.Q.value = 1.4;
+        gainNode.gain.value = 0.18;
+      }
+
+      noiseSource.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      noiseSource.start(0);
+
+      activeSoundNode = noiseSource;
+      currentPlayingType = type;
+      soundWave.classList.add('is-playing');
+    }
+
+    soundButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.sound;
+        if (currentPlayingType === type) {
+          stopCurrentSound();
+          return;
+        }
+        stopCurrentSound();
+        playAmbientSound(type);
+        btn.classList.add('border-terracotta', 'bg-terracotta/5');
+        btn.querySelector('.sound-status').textContent = 'Playing • Stop';
+      });
+    });
+  </script>
+</body>
+</html>
